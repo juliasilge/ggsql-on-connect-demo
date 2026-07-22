@@ -1,0 +1,8 @@
+project:
+  type: default
+  # Runs before rendering. On Posit Connect the content environment is restored
+  # from requirements.txt (which includes ggsql-jupyter), then Quarto runs this
+  # command to register the ggsql kernel. Use --user, which writes to the
+  # writable user Jupyter directory that Jupyter still searches. --sys-prefix
+  # fails on Connect because the restored package environment is read-only.
+  pre-render: ggsql-jupyter --install --user

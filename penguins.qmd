@@ -1,0 +1,126 @@
+---
+title: "Exploring Penguins with ggsql"
+format: html
+jupyter: ggsql
+---
+
+A short [ggsql](https://ggsql.org/) demo, built to publish to Posit Connect. ggsql extends SQL with a grammar-of-graphics layer. Everything before `VISUALISE` is plain SQL, and everything after it describes the plot. Every chunk uses the built-in `ggsql:penguins` dataset. 
+
+```{ggsql}
+SELECT * FROM ggsql:penguins
+LIMIT 5
+```
+
+## Scatterplot
+
+Bill dimensions, one color per species:
+
+```{ggsql}
+VISUALISE
+  bill_len AS x,
+  bill_dep AS y,
+  species  AS color
+FROM ggsql:penguins
+DRAW point
+LABEL
+  title => 'Penguin Bill Dimensions',
+  x     => 'Bill Length (mm)',
+  y     => 'Bill Depth (mm)',
+  color => 'Species'
+```
+
+## Bar chart
+
+Counts per species, aggregated in SQL:
+
+```{ggsql}
+SELECT species, COUNT(*) AS count FROM ggsql:penguins
+GROUP BY species
+VISUALISE
+  species AS x,
+  count   AS y,
+  species AS fill
+DRAW bar
+LABEL
+  title => 'Penguin Count by Species',
+  x     => 'Species',
+  y     => 'Count'
+```
+
+## Scales
+
+`SCALE` bins the continuous body mass into a discrete color legend:
+
+```{ggsql}
+SELECT * FROM ggsql:penguins
+WHERE body_mass IS NOT NULL
+VISUALISE
+  bill_len  AS x,
+  bill_dep  AS y,
+  body_mass AS fill
+DRAW point
+SCALE BINNED fill SETTING breaks => 5
+LABEL
+  title => 'Bill Dimensions by Body Mass',
+  x     => 'Bill Length (mm)',
+  y     => 'Bill Depth (mm)',
+  fill  => 'Body Mass (g)'
+```
+
+## Facets
+
+`FACET` makes one panel per island:
+
+```{ggsql}
+SELECT * FROM ggsql:penguins
+WHERE bill_len IS NOT NULL
+VISUALISE
+  bill_len AS x,
+  bill_dep AS y,
+  species  AS color
+DRAW point
+FACET island
+LABEL
+  title => 'Bill Dimensions by Island',
+  x     => 'Bill Length (mm)',
+  y     => 'Bill Depth (mm)',
+  color => 'Species'
+```
+
+## Layering geometries
+
+Two `DRAW` clauses layer a trend line over the points:
+
+```{ggsql}
+SELECT * FROM ggsql:penguins
+WHERE bill_len IS NOT NULL
+VISUALISE
+  bill_len AS x,
+  bill_dep AS y,
+  species  AS color
+DRAW point
+DRAW smooth
+LABEL
+  title => 'Bill Length vs. Depth with Trend',
+  x     => 'Bill Length (mm)',
+  y     => 'Bill Depth (mm)',
+  color => 'Species'
+```
+
+## Distributions
+
+A boxplot of body mass per species:
+
+```{ggsql}
+SELECT * FROM ggsql:penguins
+WHERE body_mass IS NOT NULL
+VISUALISE
+  species   AS x,
+  body_mass AS y,
+  species   AS fill
+DRAW boxplot
+LABEL
+  title => 'Body Mass Distribution by Species',
+  x     => 'Species',
+  y     => 'Body Mass (g)'
+```
