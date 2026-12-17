@@ -22,8 +22,8 @@ VISUALISE
   species  AS color
 FROM ggsql:penguins
 DRAW point
-LABEL
-  title => 'Penguin Bill Dimensions',
+TITLE
+  main  => 'Penguin Bill Dimensions',
   x     => 'Bill Length (mm)',
   y     => 'Bill Depth (mm)',
   color => 'Species'
@@ -41,8 +41,8 @@ VISUALISE
   count   AS y,
   species AS fill
 DRAW bar
-LABEL
-  title => 'Penguin Count by Species',
+TITLE
+  main  => 'Penguin Count by Species',
   x     => 'Species',
   y     => 'Count'
 ```
@@ -60,8 +60,8 @@ VISUALISE
   body_mass AS fill
 DRAW point
 SCALE BINNED fill SETTING breaks => 5
-LABEL
-  title => 'Bill Dimensions by Body Mass',
+TITLE
+  main  => 'Bill Dimensions by Body Mass',
   x     => 'Bill Length (mm)',
   y     => 'Bill Depth (mm)',
   fill  => 'Body Mass (g)'
@@ -80,8 +80,8 @@ VISUALISE
   species  AS color
 DRAW point
 FACET island
-LABEL
-  title => 'Bill Dimensions by Island',
+TITLE
+  main  => 'Bill Dimensions by Island',
   x     => 'Bill Length (mm)',
   y     => 'Bill Depth (mm)',
   color => 'Species'
@@ -100,8 +100,8 @@ VISUALISE
   species  AS color
 DRAW point
 DRAW smooth
-LABEL
-  title => 'Bill Length vs. Depth with Trend',
+TITLE
+  main  => 'Bill Length vs. Depth with Trend',
   x     => 'Bill Length (mm)',
   y     => 'Bill Depth (mm)',
   color => 'Species'
@@ -119,8 +119,8 @@ VISUALISE
   body_mass AS y,
   species   AS fill
 DRAW boxplot
-LABEL
-  title => 'Body Mass Distribution by Species',
+TITLE
+  main  => 'Body Mass Distribution by Species',
   x     => 'Species',
   y     => 'Body Mass (g)'
 ```
